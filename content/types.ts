@@ -9,7 +9,8 @@ export type Photo = {
   position?: string
 }
 
-export type NavLink = { label: string; href: string }
+// A link without an `href` shows faded and unclickable, with its `note` beside it
+export type NavLink = { label: string; href?: string; note?: string }
 export type NavMenu = { label: string; links: NavLink[]; emptyText?: string }
 
 export type SiteSettings = {

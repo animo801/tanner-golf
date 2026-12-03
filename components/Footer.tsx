@@ -26,13 +26,20 @@ export default function Footer({ settings }: { settings: SiteSettings }) {
                 {menu.links.length ? (
                   <ul className="mt-3 space-y-2">
                     {menu.links.map((link) => (
-                      <li key={link.href}>
-                        <Link
-                          href={link.href}
-                          className="text-[18px] leading-[28px] tracking-[0.01em] text-white/90 transition-colors hover:text-white hover:underline"
-                        >
-                          {link.label}
-                        </Link>
+                      <li key={link.label}>
+                        {link.href ? (
+                          <Link
+                            href={link.href}
+                            className="text-[18px] leading-[28px] tracking-[0.01em] text-white/90 transition-colors hover:text-white hover:underline"
+                          >
+                            {link.label}
+                          </Link>
+                        ) : (
+                          <p className="flex items-baseline gap-2">
+                            <span className="text-[18px] leading-[28px] tracking-[0.01em] text-white/35">{link.label}</span>
+                            {link.note && <span className="text-[12px] leading-[16px] text-white/50">{link.note}</span>}
+                          </p>
+                        )}
                       </li>
                     ))}
                   </ul>

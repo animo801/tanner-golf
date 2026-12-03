@@ -21,7 +21,10 @@ export const site: SiteSettings = {
     {
       label: '2027',
       emptyText: 'Details coming soon',
-      links: [{ label: 'Join the waitlist', href: '/waitlist' }],
+      links: [
+        { label: 'Join the waitlist', href: '/waitlist' },
+        { label: 'Course', note: 'Announced Dec 2026' },
+      ],
     },
   ],
   footerText: 'The Real Estate Invitational. All rights reserved.',

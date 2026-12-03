@@ -34,6 +34,14 @@ export default function Marquee({ children, labels, viewportClassName }: Props) 
     let setWidth = set.offsetWidth
     let pos = 0 // how far the row has moved left, unbounded; wrapped when drawn
     let pausedUntil = 0
+    // The drift waits for the visitor's first scroll (or a page that loads
+    // already scrolled, e.g. a reload partway down)
+    let started = window.scrollY > 0
+    const onScroll = () => {
+      started = true
+      window.removeEventListener('scroll', onScroll)
+    }
+    if (!started) window.addEventListener('scroll', onScroll, { passive: true })
     let hovering = false
     let glide: { from: number; to: number; start: number } | null = null
     let fling = 0 // px per ms left over from a drag, eased away
@@ -57,7 +65,7 @@ export default function Marquee({ children, labels, viewportClassName }: Props) 
       } else if (Math.abs(fling) > 0.01) {
         pos += fling * dt
         fling *= Math.pow(0.95, dt / 16)
-      } else if (!hovering && !dragging && now > pausedUntil && !reduceMotion.matches) {
+      } else if (started && !hovering && !dragging && now > pausedUntil && !reduceMotion.matches) {
         pos += (SPEED * dt) / 1000
       }
       const x = setWidth ? ((pos % setWidth) + setWidth) % setWidth : 0
@@ -136,6 +144,7 @@ export default function Marquee({ children, labels, viewportClassName }: Props) 
     return () => {
       cancelAnimationFrame(frame)
       resize.disconnect()
+      window.removeEventListener('scroll', onScroll)
       view.removeEventListener('wheel', onWheel)
       view.removeEventListener('pointerdown', onDown)
       view.removeEventListener('pointermove', onMove)

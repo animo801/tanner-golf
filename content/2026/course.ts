@@ -5,7 +5,7 @@ export const course: CoursePage = {
   hero: {
     eyebrow: '2026 Course',
     heading: 'Bronze Buffalo Ranch',
-    poster: { src: '/images/home/hero.jpg', alt: 'Aerial view of the golf course' },
+    poster: { src: '/images/2026/course/photo-05.jpg', alt: 'Aerial view of players on a green framed by autumn aspens' },
     // Optional muted looping video, e.g. { src: '/videos/2026-course.mp4', type: 'video/mp4' }
   },
   about: {
@@ -28,9 +28,11 @@ export const course: CoursePage = {
   photos: {
     heading: 'Photos',
     images: [
-      { src: '/images/home/hero.jpg', alt: 'Aerial view of the golf course' },
-      { src: '/images/home/about-1.jpg', alt: 'Team on the course' },
-      { src: '/images/home/about-2.jpg', alt: 'Team on the course' },
+      { src: '/images/2026/course/photo-01.jpg', alt: 'Aerial view of players on a green beside a pond, with forested hills behind' },
+      { src: '/images/2026/course/photo-02.jpg', alt: 'Aerial view across a lake to a green ringed by bunkers' },
+      { src: '/images/2026/course/photo-03.jpg', alt: 'Aerial view of a player teeing off toward a fairway lined by a lake' },
+      { src: '/images/2026/course/photo-04.jpg', alt: 'A player and cart on a striped fairway under a blue sky' },
+      { src: '/images/2026/course/photo-05.jpg', alt: 'Aerial view of players on a green framed by autumn aspens' },
     ],
   },
 }

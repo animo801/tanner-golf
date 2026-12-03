@@ -23,7 +23,7 @@ export default async function CoursePage({ params }: { params: Params }) {
 
   return (
     <main className="px-3 pb-[84px] md:px-4 md:pb-[120px]">
-      <Hero eyebrow={hero.eyebrow} heading={hero.heading} image={hero.poster} video={hero.video} />
+      <Hero eyebrow={hero.eyebrow} heading={hero.heading} image={hero.poster} video={hero.video} short />
 
       {about.body.length > 0 && (
         <section className="mt-1 rounded-[5.196px] bg-[#f1f1f1] px-6 pt-12 pb-[72px] text-ink md:mt-3 md:rounded-xl md:px-10 md:py-12 lg:pl-[144px] xl:py-24">
@@ -41,7 +41,7 @@ export default async function CoursePage({ params }: { params: Params }) {
       {details.items.length > 0 && (
         <section className="px-2 pt-20 md:px-6 md:pt-[120px] lg:pl-[144px]">
           <SectionHeading>{details.heading}</SectionHeading>
-          <ul className="mt-4 list-disc pl-[30px] text-[20px] leading-[28px] font-medium tracking-[-0.02em] text-ink md:mt-8 md:text-[28px] md:leading-[40px]">
+          <ul className="mt-4 list-disc pl-[30px] text-[20px] leading-[28px] tracking-[-0.02em] text-ink md:mt-8 md:text-[28px] md:leading-[40px]">
             {details.items.map((item, i) => (
               <li key={i}>{item}</li>
             ))}

@@ -142,14 +142,23 @@ function MenuLinks({
   return (
     <ul className={className}>
       {menu.links.map((link, i) => (
-        <li key={link.href} className="menu-stagger" style={stagger(startIndex + i)}>
-          <Link
-            href={link.href}
-            onClick={onNavigate}
-            className="block py-1 text-[36px] leading-[48px] font-medium tracking-[-0.02em] text-ink transition-colors hover:text-forest md:text-[40px]"
-          >
-            {link.label}
-          </Link>
+        <li key={link.label} className="menu-stagger" style={stagger(startIndex + i)}>
+          {link.href ? (
+            <Link
+              href={link.href}
+              onClick={onNavigate}
+              className="block py-1 text-[36px] leading-[48px] font-medium tracking-[-0.02em] text-ink transition-colors hover:text-forest md:text-[40px]"
+            >
+              {link.label}
+            </Link>
+          ) : (
+            <p className="flex items-baseline gap-3 py-1">
+              <span className="text-[36px] leading-[48px] font-medium tracking-[-0.02em] text-ink/30 md:text-[40px]">
+                {link.label}
+              </span>
+              {link.note && <span className="text-[14px] leading-[20px] text-ink/50">{link.note}</span>}
+            </p>
+          )}
         </li>
       ))}
     </ul>

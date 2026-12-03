@@ -5,13 +5,13 @@ export const waitlist: WaitlistPage = {
   eyebrow: '2027',
   heading: 'Join the waitlist',
   intro:
-    "Spots are limited. Add your name and we'll reach out as soon as registration opens for next year's tournament.",
+    "The 2027 date and course will be announced in December 2026.\n\nSpots are limited. Add your name and we'll reach out as soon as registration opens for next year's tournament.",
   form: {
     firstNameLabel: 'First name',
     lastNameLabel: 'Last name',
     emailLabel: 'Email',
     phoneLabel: 'Phone',
-    companyLabel: 'Brokerage / company',
+    companyLabel: 'Company Name',
     messageLabel: 'Anything we should know?',
     optionalText: '(optional)',
     submitLabel: 'Join the waitlist',

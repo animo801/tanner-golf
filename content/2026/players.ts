@@ -20,6 +20,36 @@ export const seastrand: Entry[] = [
   { name: 'Dick Anderson', plusMinus: -1 },
 ]
 
+// Who to show first in the home testimonials, most important
+// first. Anyone not listed follows, in seed order.
+export const featured = [
+  'Dick Anderson',
+  'Brad Andrus',
+  'Michael Kron',
+  'Mark Johnson',
+  'Andy Thomas',
+  'Alex Lowe',
+  'Corey Johnson',
+  'Michael Woodfield',
+  'Glenn Gonzales',
+  'J.D. Lewis',
+  'Tyce Parkinson',
+  'Ben Seastrand',
+  'Adam Ostler',
+  'Taylor Swenson',
+  'Tim Stephens',
+  'Jaxon Keller',
+  'Jordan Davidson',
+  'Tanner Eldredge',
+]
+
+const rank = (name: string) => {
+  const i = featured.indexOf(name)
+  return i === -1 ? featured.length : i
+}
+export const byFeatured = <T extends { name: string }>(list: T[]) =>
+  [...list].sort((a, b) => rank(a.name) - rank(b.name))
+
 export const ostler: Entry[] = [
   { name: 'Rashid Salem', plusMinus: 0.5 },
   { name: 'Michael Woodfield', plusMinus: -6.5 },

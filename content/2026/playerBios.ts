@@ -222,6 +222,14 @@ const details: Record<string, Omit<Player, 'name'>> = {
   },
 }
 
+// Alphabetical by last name, then first name
+const lastFirst = (name: string) => {
+  const parts = name.split(' ')
+  return [parts.at(-1), ...parts.slice(0, -1)].join(' ')
+}
+const byLastName = <T extends { name: string }>(list: T[]) =>
+  [...list].sort((a, b) => lastFirst(a.name).localeCompare(lastFirst(b.name)))
+
 const slug = (name: string) => name.toLowerCase().replace(/\./g, '').replace(/\s+/g, '-')
 
 const withDetails = ({ name }: { name: string }): Player => ({
@@ -236,7 +244,7 @@ export const playerBios: PlayerBiosPage = {
   heading: 'Player Bios',
   labels: { homeCourse: 'Home course', handicap: 'Handicap' },
   teams: [
-    { name: teamNames.team1, players: seastrand.map(withDetails) },
-    { name: teamNames.team2, players: ostler.map(withDetails) },
+    { name: teamNames.team1, players: byLastName(seastrand).map(withDetails) },
+    { name: teamNames.team2, players: byLastName(ostler).map(withDetails) },
   ],
 }
