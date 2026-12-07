@@ -11,10 +11,10 @@ export const site: SiteSettings = {
     {
       label: '2026',
       links: [
-        { label: 'Course', href: '/2026/course' },
+        { label: 'Player Bios', href: '/2026/player-bios' },
         { label: 'Event Photos', href: '/2026/event-photos' },
         { label: 'Swag', href: '/2026/swag' },
-        { label: 'Player Bios', href: '/2026/player-bios' },
+        { label: 'Course', href: '/2026/course' },
         { label: 'Results', href: '/2026/results' },
       ],
     },

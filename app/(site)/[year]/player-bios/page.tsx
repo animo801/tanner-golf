@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import PageHeader from '@/components/PageHeader'
-import TeamRosters from '@/components/TeamRosters'
+import PlayerRoster from '@/components/PlayerRoster'
 import { getSeasonPage, yearsWith } from '@/content/seasons'
 
 type Params = Promise<{ year: string }>
@@ -24,9 +24,9 @@ export default async function PlayerBiosPage({ params }: { params: Params }) {
     <main className="px-3 pb-[84px] md:px-4 md:pb-[120px]">
       <PageHeader eyebrow={data.eyebrow} heading={data.heading} />
 
-      {data.teams.length > 0 && (
+      {data.players.length > 0 && (
         <div className="mt-10 md:mt-16">
-          <TeamRosters teams={data.teams} labels={data.labels} />
+          <PlayerRoster players={data.players} labels={data.labels} />
         </div>
       )}
     </main>

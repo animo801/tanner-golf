@@ -92,7 +92,8 @@ export type PlayerBiosPage = {
   heading: string
   // Shown above the home course and handicap in each bio
   labels: { homeCourse: string; handicap: string }
-  teams: { name: string; players: Player[] }[]
+  // Shown in this order (alphabetical by last name)
+  players: Player[]
 }
 
 export type Match = {

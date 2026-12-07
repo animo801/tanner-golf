@@ -1,5 +1,5 @@
 import type { Player, PlayerBiosPage } from '../types'
-import { ostler, seastrand, teamNames } from './players'
+import { ostler, seastrand } from './players'
 
 // From the 2026 tournament magazine. Photos are cropped from the magazine
 // until the original headshots arrive; swap the files in /images/2026/players/.
@@ -243,8 +243,5 @@ export const playerBios: PlayerBiosPage = {
   eyebrow: '2026',
   heading: 'Player Bios',
   labels: { homeCourse: 'Home course', handicap: 'Handicap' },
-  teams: [
-    { name: teamNames.team1, players: byLastName(seastrand).map(withDetails) },
-    { name: teamNames.team2, players: byLastName(ostler).map(withDetails) },
-  ],
+  players: byLastName([...seastrand, ...ostler]).map(withDetails),
 }

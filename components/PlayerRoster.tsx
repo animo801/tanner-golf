@@ -5,28 +5,18 @@ import type { Player, PlayerBiosPage } from '@/content/types'
 import PlayerBioModal from './PlayerBioModal'
 import Photo from './Photo'
 
-type Teams = PlayerBiosPage['teams']
-
-export default function TeamRosters({ teams, labels }: { teams: Teams; labels: PlayerBiosPage['labels'] }) {
+export default function PlayerRoster({ players, labels }: { players: Player[]; labels: PlayerBiosPage['labels'] }) {
   const [openPlayer, setOpenPlayer] = useState<Player | null>(null)
 
   return (
     <div>
-      {teams.map((team, i) => (
-        <section key={team.name} className={i > 0 ? 'mt-12 md:mt-20' : undefined}>
-          {/* Sticks within its own section, so the next team's label pushes it off screen */}
-          <h2 className="sticky top-0 z-10 -mx-3 mb-1 bg-white px-3 py-2 text-[20px] leading-[28px] font-semibold text-forest uppercase md:-mx-4 md:mb-2 md:px-4 md:py-3 md:text-[24px] md:leading-[32px]">
-            {team.name}
-          </h2>
-          <ul className="grid grid-cols-2 gap-x-2 gap-y-3 md:grid-cols-4">
-            {team.players.map((player) => (
-              <li key={player.name}>
-                <PlayerCard player={player} onOpen={() => setOpenPlayer(player)} />
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+      <ul className="grid grid-cols-2 gap-x-2 gap-y-3 md:grid-cols-4">
+        {players.map((player) => (
+          <li key={player.name}>
+            <PlayerCard player={player} onOpen={() => setOpenPlayer(player)} />
+          </li>
+        ))}
+      </ul>
 
       {openPlayer && <PlayerBioModal player={openPlayer} labels={labels} onClose={() => setOpenPlayer(null)} />}
     </div>

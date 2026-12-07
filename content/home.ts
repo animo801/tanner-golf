@@ -2,7 +2,7 @@ import { playerBios } from './2026/playerBios'
 import type { HomePage, Testimonial } from './types'
 
 // Past participants, with their photo from the Player Bios
-const players = playerBios.teams.flatMap((team) => team.players)
+const players = playerBios.players
 const said = (name: string, ...quote: string[]): Testimonial => {
   const player = players.find((p) => p.name === name)
   if (!player) throw new Error(`No player bio for ${name}`)
